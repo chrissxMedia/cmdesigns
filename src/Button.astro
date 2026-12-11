@@ -28,12 +28,15 @@ const { variant = "default", ...props } = Astro.props;
         align-items: center;
         justify-content: center;
         gap: 0.45em;
+        box-sizing: border-box;
+        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
+        min-height: calc(2.2em + 2px);
         padding: 0.5em 1em;
-        border: 0;
+        border: 1px solid transparent;
         border-radius: 0.5em;
         font: inherit;
         font-family: var(--unifont);
-        line-height: 1.1;
+        line-height: 1.2;
         white-space: nowrap;
         text-decoration: none;
         color: white;

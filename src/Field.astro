@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import FormField from "./FormField.astro";
 
 export type Props = {
     id: string;
@@ -16,37 +17,27 @@ const {
     "aria-describedby": describedBy,
     ...input
 } = Astro.props;
-const hintId = `${id}-hint`;
+const hintId = id && hint ? `${id}-hint` : undefined;
 const description =
-    [describedBy, hint && hintId].filter(Boolean).join(" ") || undefined;
+    [describedBy, hintId].filter(Boolean).join(" ") || undefined;
 ---
 
-<div>
-    <label for={id}>{label}</label>
+<FormField for={id} {label} {hint}>
     <span>
         {Astro.slots.has("icon") && <span aria-hidden="true"><slot name="icon" /></span>}
         <input {...input} {name} {id} aria-describedby={description} />
     </span>
-    {hint && <small id={hintId}>{hint}</small>}
-</div>
+</FormField>
 
 <style>
-    div {
-        margin: 0.55em 0;
-    }
-    div:has(input[hidden]) {
-        display: none;
-    }
-    div > span {
+    span {
         display: flex;
         align-items: center;
         position: relative;
-        margin-top: 0.3em;
     }
     span > span {
         position: absolute;
         inset-inline-start: 0.6em;
-        display: flex;
         pointer-events: none;
     }
     span > span :global(svg) {
@@ -61,12 +52,16 @@ const description =
         width: 100%;
         min-width: 0;
         box-sizing: border-box;
+        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
+        min-height: calc(2.2em + 2px);
+        margin: 0;
         padding: 0.5em 0.6em;
         border: 1px solid #666;
         border-radius: 4px;
         background: transparent;
         color: inherit;
         font: inherit;
+        line-height: 1.2;
     }
     input:focus-visible {
         outline: 2px solid var(--accent);
@@ -75,11 +70,5 @@ const description =
     input:disabled {
         opacity: 0.6;
         cursor: not-allowed;
-    }
-    small {
-        display: block;
-        font-size: 0.85rem;
-        color: #999;
-        margin: 0.2em 0 0;
     }
 </style>
