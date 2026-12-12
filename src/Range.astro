@@ -95,7 +95,7 @@ const position = (value: number) => maximum > minimum
         justify-content: space-between;
         align-items: baseline;
         gap: 1em;
-        margin-bottom: 0.65em;
+        margin-bottom: 0.3em;
     }
     output {
         color: #c0c0c0;
@@ -170,8 +170,8 @@ const position = (value: number) => maximum > minimum
     }
     input:focus-visible {
         outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
+        outline-offset: 2px;
+        border-radius: 8px;
     }
     [data-cm-range]:has(input:disabled) {
         --fill: #666;
@@ -179,7 +179,7 @@ const position = (value: number) => maximum > minimum
     }
     input:disabled {
         cursor: not-allowed;
-        opacity: 0.6;
+        opacity: 0.55;
     }
     div[aria-hidden] {
         position: relative;

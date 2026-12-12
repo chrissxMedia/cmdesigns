@@ -36,9 +36,8 @@ const { label, name, type = "radio", options, form, ...attributes } = Astro.prop
     }
     legend {
         padding: 0;
-        margin-bottom: 0.75em;
-        color: #c0c0c0;
-        font-size: 0.9em;
+        margin-bottom: 0.3em;
+        color: inherit;
     }
     div {
         display: flex;
@@ -83,10 +82,10 @@ const { label, name, type = "radio", options, form, ...attributes } = Astro.prop
     }
     input:focus-visible + span {
         outline: 2px solid var(--accent);
-        outline-offset: 3px;
+        outline-offset: 2px;
     }
     label:has(input:disabled) {
-        opacity: 0.45;
+        opacity: 0.55;
         cursor: not-allowed;
     }
     @media (forced-colors: active) {
