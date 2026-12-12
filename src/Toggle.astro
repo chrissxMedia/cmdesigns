@@ -67,10 +67,10 @@ const { label, ...input } = Astro.props;
     }
     input:focus-visible + span {
         outline: 2px solid var(--accent);
-        outline-offset: 3px;
+        outline-offset: 2px;
     }
     label:has(input:disabled) {
-        opacity: 0.6;
+        opacity: 0.55;
         cursor: not-allowed;
     }
     input:disabled + span {
