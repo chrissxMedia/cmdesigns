@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.16, 2026-12-12
+
+- Export `FormField` to wrap custom controls with a label and optional hint.
+  Match the heights of `Button`, `Field` and `Select`
+  ([#23](https://github.com/chrissxMedia/cmdesigns/pull/23)).
+- Use 8px corners on cards, accordions, buttons and form controls. Align focus
+  rings, disabled opacity and label spacing across form controls
+  ([#24](https://github.com/chrissxMedia/cmdesigns/pull/24)).
+
 ## 0.1.15, 2026-11-17
 
 - Add `Header` for stacked or inline branding and navigation, and `Accordion`
