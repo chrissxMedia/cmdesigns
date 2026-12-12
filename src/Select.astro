@@ -11,13 +11,17 @@ export type Props = HTMLAttributes<"select">;
 <style>
     select {
         min-width: 0;
-        padding: 0.25em 0.5em;
+        box-sizing: border-box;
+        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
+        min-height: calc(2.2em + 2px);
+        padding: 0.5em 0.6em;
         border: 1px solid #666;
-        border-radius: 0.25rem;
+        border-radius: 4px;
         /* TODO: Adapt these colors when light themes are supported. */
         background: black;
         color: white;
         font: inherit;
+        line-height: 1.2;
         cursor: pointer;
     }
     select:focus-visible {

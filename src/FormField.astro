@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"div"> & {
+    for: string;
+    label: string;
+    hint?: string | undefined;
+};
+
+const { for: htmlFor, label, hint, ...attributes } = Astro.props;
+const hintId = htmlFor && hint ? `${htmlFor}-hint` : undefined;
+---
+
+<div {...attributes} data-cm-field>
+    <label for={htmlFor}>{label}</label>
+    <div class="control"><slot /></div>
+    {hint && <small id={hintId}>{hint}</small>}
+</div>
+
+<style>
+    div {
+        margin: 0.55em 0;
+        min-width: 0;
+    }
+    [data-cm-field]:has(:is(input, select, textarea)[hidden]:not([hidden="until-found" i])) {
+        display: none;
+    }
+    label {
+        display: block;
+    }
+    .control {
+        display: flex;
+        flex-direction: column;
+        margin: 0.3em 0 0;
+    }
+    small {
+        display: block;
+        font-size: 0.85rem;
+        color: #999;
+        margin: 0.2em 0 0;
+    }
+</style>

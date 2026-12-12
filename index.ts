@@ -13,6 +13,7 @@ import LinkCard from "./src/LinkCard.astro";
 import HCard from "./src/HCard.astro";
 import Accordion from "./src/Accordion.astro";
 import Field from "./src/Field.astro";
+import FormField from "./src/FormField.astro";
 import Select from "./src/Select.astro";
 import ChoiceGroup from "./src/ChoiceGroup.astro";
 import Toggle from "./src/Toggle.astro";
@@ -38,6 +39,7 @@ export {
     HCard,
     Accordion,
     Field,
+    FormField,
     Select,
     ChoiceGroup,
     Toggle,

@@ -24,6 +24,7 @@ which is also licensed under the MIT license.
 | `LinkCard`      | Compatibility wrapper for `Card`                             |
 | `HCard`         | Microformats profile with an optional Fediverse handle       |
 | `Field`         | Labelled input with an optional hint and icon slot           |
+| `FormField`     | Label and optional hint wrapper for form controls            |
 | `Select`        | Styled native select                                         |
 | `ChoiceGroup`   | Radio buttons and checkboxes with pixel marks                |
 | `Toggle`        | Animated square switch                                       |
