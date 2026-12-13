@@ -17,9 +17,10 @@ export type Props = {
 
 const {
     as: element = "div", href, background, highlightBackground,
-    frame = true, class: className, style, ...attributes
+    frame = true, class: className, style, ...rest
 } = Astro.props;
 const Tag = href === undefined ? element : "a";
+const attributes: HTMLAttributes<HTMLTag> = rest;
 const cardStyles = {
     "--cm-card-background": background ?? "#0f0f0f",
     "--cm-card-frame-background": background ?? "rgb(15 15 15 / 0.8)",
