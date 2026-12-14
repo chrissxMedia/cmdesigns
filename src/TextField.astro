@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Field from "./Field.astro";
+
+export type Props = {
+    id: string;
+    label: string;
+    hint?: string;
+    name: string;
+} & HTMLAttributes<"input">;
+
+const {
+    label,
+    hint,
+    name,
+    id,
+    "aria-describedby": describedBy,
+    ...input
+} = Astro.props;
+const hintId = id && hint ? `${id}-hint` : undefined;
+const description =
+    [describedBy, hintId].filter(Boolean).join(" ") || undefined;
+---
+
+<Field for={id} {label} {hint}>
+    <span>
+        {Astro.slots.has("icon") && <span aria-hidden="true"><slot name="icon" /></span>}
+        <input {...input} {name} {id} aria-describedby={description} />
+    </span>
+</Field>
+
+<style>
+    span {
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    span > span {
+        position: absolute;
+        inset-inline-start: 0.6em;
+        pointer-events: none;
+    }
+    span > span :global(svg) {
+        width: 1em;
+        height: 1em;
+    }
+    span + input {
+        padding-inline-start: 2em;
+    }
+    input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
+        min-height: calc(2.2em + 2px);
+        margin: 0;
+        padding: 0.5em 0.6em;
+        border: 1px solid #666;
+        border-radius: 8px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        line-height: 1.2;
+    }
+    input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+    input:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+</style>

@@ -9,11 +9,10 @@ import Button from "./src/Button.astro";
 import Dialog from "./src/Dialog.astro";
 import Tabs from "./src/Tabs.astro";
 import Card from "./src/Card.astro";
-import LinkCard from "./src/LinkCard.astro";
 import HCard from "./src/HCard.astro";
 import Accordion from "./src/Accordion.astro";
+import TextField from "./src/TextField.astro";
 import Field from "./src/Field.astro";
-import FormField from "./src/FormField.astro";
 import Select from "./src/Select.astro";
 import ChoiceGroup from "./src/ChoiceGroup.astro";
 import Toggle from "./src/Toggle.astro";
@@ -35,11 +34,10 @@ export {
     Dialog,
     Tabs,
     Card,
-    LinkCard,
     HCard,
     Accordion,
+    TextField,
     Field,
-    FormField,
     Select,
     ChoiceGroup,
     Toggle,
