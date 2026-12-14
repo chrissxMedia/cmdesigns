@@ -28,15 +28,17 @@ const { lang, ...seo } = Astro.props;
         --transpink: 255, 176, 192;
         --fgorange: 192, 144, 64;
 
-        --sans-serif: system-ui, -apple-system, BlinkMacSystemFont, Inter,
-            "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+        --sans-serif: system-ui, -apple-system, BlinkMacSystemFont,
+            var(--cm-font-inter, Inter), "Segoe UI", Roboto, Oxygen,
+            var(--cm-font-ubuntu, Ubuntu), Cantarell, "Open Sans",
             "Helvetica Neue", Helvetica, Arial, sans-serif;
-        --unifont: Unifont, Menlo, Monaco, "Lucida Console", "Liberation Mono",
-            "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Courier New",
-            monospace;
-        --minecraft: Minecraft, var(--unifont);
-        --impact: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-        --woodcut: Woodcut, sans-serif;
+        --unifont: var(--cm-font-unifont, Unifont), Menlo, Monaco, "Lucida Console",
+            "Liberation Mono", "DejaVu Sans Mono", "Bitstream Vera Sans Mono",
+            "Courier New", monospace;
+        --minecraft: var(--cm-font-minecraft, Minecraft), var(--unifont);
+        --impact: var(--cm-font-impact, Impact), Haettenschweiler, "Arial Narrow Bold",
+            sans-serif;
+        --woodcut: var(--cm-font-woodcut, Woodcut), sans-serif;
     }
     /*
     * A bunch of cherry-picked copy-paste from normalize.css and modern-normalize.css

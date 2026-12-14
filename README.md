@@ -68,3 +68,23 @@ export default defineConfig({
 Sets `Footer`'s default `link` to the served commit. Optional `build: true` adds
 `<repo> (<branch>) v<version>-<sha7>`, using the site's `package.json` version.
 Props override both defaults; `""` hides either. Requires Git during dev/build.
+
+## Fonts
+
+```js
+import { defineConfig } from "astro/config";
+import { fonts } from "cmdesigns/fonts";
+
+export default defineConfig({
+    fonts,
+});
+```
+
+Importing `cmdesigns/fonts` fetches `https://fonts.chrissx.de/fonts.json` during
+Astro config loading. If the request fails, Astro stops. Each font keeps its
+source order from the manifest. To pick a subset, import `cmFonts` and set
+`fonts: [cmFonts.unifont, cmFonts.minecraft]`.
+
+`BaseLayout` only renders the configured families. Without a font config, the
+browser uses installed fonts. Use the CSS variables such as `--unifont` and
+`--impact` because Astro generates unique family names.

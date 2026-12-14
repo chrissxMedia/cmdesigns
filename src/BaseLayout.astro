@@ -1,4 +1,5 @@
 ---
+import { Font, fontData } from "astro:assets";
 import Favicon from "astro-favicon";
 import MinimalLayout, {
     type Props as MinimalLayoutProps,
@@ -11,6 +12,9 @@ export interface Props extends MinimalLayoutProps {
 }
 
 const { favicon, themecolor, ...layout } = Astro.props;
+const configuredFonts = Object.keys(fontData).filter(
+    (variable): variable is keyof typeof fontData => variable.startsWith("--cm-font-"),
+);
 ---
 
 <MinimalLayout {...layout}>
@@ -18,7 +22,9 @@ const { favicon, themecolor, ...layout } = Astro.props;
     {favicon && <Favicon src={favicon} slot="head" />}
     <meta name="generator" content={Astro.generator} slot="head" />
     <meta name="darkreader-lock" slot="head" />
-    <link rel="stylesheet" href="https://fonts.chrissx.de/" slot="head" />
+    <Fragment slot="head">
+        {configuredFonts.map((cssVariable) => <Font {cssVariable} />)}
+    </Fragment>
     <link rel="stylesheet" href={baseStyles} slot="head" />
     <slot name="head" slot="head" />
     <slot />
