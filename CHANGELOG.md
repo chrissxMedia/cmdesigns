@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0, 2026-12-14
+
+- Require Astro `^7.0.8`. Drop support for Astro 5 and 6
+  ([#27](https://github.com/chrissxMedia/cmdesigns/pull/27)).
+- Rename the `Field` input to `TextField` and the `FormField` wrapper to `Field`
+  ([#27](https://github.com/chrissxMedia/cmdesigns/pull/27)).
+- Remove the `LinkCard` compatibility wrapper around `Card`. Rename
+  `.cm-link-card` to `.cm-card` and `--link-card-highlight-background` to
+  `--cm-card-highlight-background`
+  ([#27](https://github.com/chrissxMedia/cmdesigns/pull/27)).
+- Stop loading the shared font stylesheet in `BaseLayout`. To bundle the fonts,
+  import `fonts` from `cmdesigns/fonts` and pass it to `defineConfig`. Astro
+  fetches the font manifest from fonts.chrissx.de when loading the config.
+  Without this setup, `BaseLayout` uses installed fonts
+  ([#28](https://github.com/chrissxMedia/cmdesigns/pull/28)).
+- Fix type checking for dynamic HTML tags in `Card`
+  ([#26](https://github.com/chrissxMedia/cmdesigns/pull/26)).
+
 ## 0.1.16, 2026-12-12
 
 - Export `FormField` to wrap custom controls with a label and optional hint.
