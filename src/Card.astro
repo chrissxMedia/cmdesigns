@@ -24,7 +24,7 @@ const attributes: HTMLAttributes<HTMLTag> = rest;
 const cardStyles = {
     "--cm-card-background": background ?? "#0f0f0f",
     "--cm-card-frame-background": background ?? "rgb(15 15 15 / 0.8)",
-    "--link-card-highlight-background": highlightBackground ?? "none",
+    "--cm-card-highlight-background": highlightBackground ?? "none",
 };
 const cardStyle = typeof style === "string"
     ? `${style};${Object.entries(cardStyles).map(([name, value]) => `${name}:${value}`).join(";")}`
@@ -34,7 +34,7 @@ const cardStyle = typeof style === "string"
 <Tag
     {...attributes}
     {href}
-    class:list={["cm-link-card", className]}
+    class:list={["cm-card", className]}
     style={cardStyle}
     data-highlight-background={highlightBackground ? "" : undefined}
     data-frame={highlightBackground && frame ? "" : undefined}
@@ -43,7 +43,7 @@ const cardStyle = typeof style === "string"
 </Tag>
 
 <style>
-    .cm-link-card {
+    .cm-card {
         position: relative;
         display: flex;
         min-width: 0;
@@ -72,7 +72,7 @@ const cardStyle = typeof style === "string"
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        background: var(--link-card-highlight-background);
+        background: var(--cm-card-highlight-background);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);

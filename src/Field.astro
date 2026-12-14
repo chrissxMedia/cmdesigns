@@ -1,74 +1,42 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import FormField from "./FormField.astro";
 
-export type Props = {
-    id: string;
+export type Props = HTMLAttributes<"div"> & {
+    for: string;
     label: string;
-    hint?: string;
-    name: string;
-} & HTMLAttributes<"input">;
+    hint?: string | undefined;
+};
 
-const {
-    label,
-    hint,
-    name,
-    id,
-    "aria-describedby": describedBy,
-    ...input
-} = Astro.props;
-const hintId = id && hint ? `${id}-hint` : undefined;
-const description =
-    [describedBy, hintId].filter(Boolean).join(" ") || undefined;
+const { for: htmlFor, label, hint, ...attributes } = Astro.props;
+const hintId = htmlFor && hint ? `${htmlFor}-hint` : undefined;
 ---
 
-<FormField for={id} {label} {hint}>
-    <span>
-        {Astro.slots.has("icon") && <span aria-hidden="true"><slot name="icon" /></span>}
-        <input {...input} {name} {id} aria-describedby={description} />
-    </span>
-</FormField>
+<div {...attributes} data-cm-field>
+    <label for={htmlFor}>{label}</label>
+    <div class="control"><slot /></div>
+    {hint && <small id={hintId}>{hint}</small>}
+</div>
 
 <style>
-    span {
-        display: flex;
-        align-items: center;
-        position: relative;
-    }
-    span > span {
-        position: absolute;
-        inset-inline-start: 0.6em;
-        pointer-events: none;
-    }
-    span > span :global(svg) {
-        width: 1em;
-        height: 1em;
-    }
-    span + input {
-        padding-inline-start: 2em;
-    }
-    input {
-        display: block;
-        width: 100%;
+    div {
+        margin: 0.55em 0;
         min-width: 0;
-        box-sizing: border-box;
-        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
-        min-height: calc(2.2em + 2px);
-        margin: 0;
-        padding: 0.5em 0.6em;
-        border: 1px solid #666;
-        border-radius: 8px;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        line-height: 1.2;
     }
-    input:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
+    [data-cm-field]:has(:is(input, select, textarea)[hidden]:not([hidden="until-found" i])) {
+        display: none;
     }
-    input:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
+    label {
+        display: block;
+    }
+    .control {
+        display: flex;
+        flex-direction: column;
+        margin: 0.3em 0 0;
+    }
+    small {
+        display: block;
+        font-size: 0.85rem;
+        color: #999;
+        margin: 0.2em 0 0;
     }
 </style>
