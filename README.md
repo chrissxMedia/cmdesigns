@@ -22,7 +22,7 @@ which is also licensed under the MIT license.
 | `Tabs`          | Segmented radio selector                                     |
 | `Card`          | Slotted card with configurable background and element        |
 | `HCard`         | Microformats profile with an optional Fediverse handle       |
-| `TextField`     | Labelled input with an optional hint and icon slot           |
+| `TextField`     | Labelled input with optional hint, icon and action slots     |
 | `Field`         | Label and optional hint wrapper for form controls            |
 | `Select`        | Styled native select                                         |
 | `ChoiceGroup`   | Radio buttons and checkboxes with pixel marks                |
