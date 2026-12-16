@@ -1,9 +1,9 @@
 ---
 import SeoHead, { type Props as SeoProps } from "./SeoHead.astro";
 
-export type Props = SeoProps & { lang: string; baseHref?: string };
+export type Props = SeoProps & { lang: string; base?: string };
 
-const { lang, baseHref, ...seo } = Astro.props;
+const { lang, base, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -11,7 +11,7 @@ const { lang, baseHref, ...seo } = Astro.props;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        {baseHref && <base href={baseHref} />}
+        {base && <base href={base} />}
         <SeoHead {...seo} />
         <slot name="head" />
     </head>
