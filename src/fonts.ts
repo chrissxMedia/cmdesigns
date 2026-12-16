@@ -7,7 +7,7 @@ type FontFaces = NonNullable<
 
 // Astro catches provider initialization errors and continues without fonts.
 const url = "https://fonts.chrissx.de/fonts.json";
-const response = await fetch(url);
+const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
 if (!response.ok) {
     throw new Error(`Failed to fetch ${url}: ${response.status}`);
 }
