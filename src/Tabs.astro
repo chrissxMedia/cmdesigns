@@ -58,7 +58,7 @@ const selected = Math.max(0, options.findIndex(([key]) => key === value));
         background: rgb(var(--cmblack));
         font-family: var(--unifont);
     }
-    [hidden] {
+    [hidden]:not([hidden="until-found" i]) {
         display: none;
     }
     span {
@@ -97,7 +97,7 @@ const selected = Math.max(0, options.findIndex(([key]) => key === value));
         color: white;
     }
     input:focus-visible + label {
-        outline: 2px solid white;
+        outline: 2px solid var(--accent);
         outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {

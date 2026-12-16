@@ -43,7 +43,7 @@ const { variant = "default", ...props } = Astro.props;
         background-color: #303030;
         cursor: pointer;
     }
-    [hidden] {
+    [hidden]:not([hidden="until-found" i]) {
         display: none;
     }
     [data-variant="primary"] {
