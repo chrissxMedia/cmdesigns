@@ -21,7 +21,7 @@ const { label, ...input } = Astro.props;
         max-width: 100%;
         cursor: pointer;
     }
-    label:has(input[hidden]) {
+    label:has(input[hidden]:not([hidden="until-found" i])) {
         display: none;
     }
     input {

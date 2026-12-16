@@ -30,8 +30,8 @@ const { label, name, type = "radio", options, form, ...attributes } = Astro.prop
         padding: 0;
         min-width: 0;
     }
-    [hidden],
-    label:has(input[hidden]) {
+    [hidden]:not([hidden="until-found" i]),
+    label:has(input[hidden]:not([hidden="until-found" i])) {
         display: none;
     }
     legend {

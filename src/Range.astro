@@ -86,8 +86,8 @@ const position = (value: number) => maximum > minimum
         margin: 0.55em 0;
         min-width: 0;
     }
-    [data-cm-range]:has(input[hidden]),
-    [hidden] {
+    [data-cm-range]:has(input[hidden]:not([hidden="until-found" i])),
+    [hidden]:not([hidden="until-found" i]) {
         display: none;
     }
     [data-cm-range] > div:first-child {
