@@ -11,24 +11,33 @@ export type Props = HTMLAttributes<"dialog">;
 
 <style>
     dialog {
+        box-sizing: border-box;
         border: 1px solid #333;
         border-radius: 8px;
         color: inherit;
         background: #1a1a1a;
         padding: 1.2em;
-        max-width: 46ch;
+        max-width: min(46ch, calc(100% - 2rem));
         line-height: 1.55;
+        overflow-wrap: anywhere;
     }
     dialog::backdrop {
         background: rgb(0 0 0 / 0.6);
     }
-    dialog > :global(h3) {
-        margin: 0 0 0.4em;
+    dialog > :global(:first-child) {
+        margin-top: 0;
+    }
+    dialog > :global(:is(h1, h2, h3, h4, h5, h6)) {
+        margin-bottom: 0.4em;
     }
     div {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.6em;
         justify-content: flex-end;
         margin-top: 0.8em;
+    }
+    div:empty {
+        display: none;
     }
 </style>
