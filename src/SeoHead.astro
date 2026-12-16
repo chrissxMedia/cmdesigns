@@ -37,7 +37,8 @@ const {
 } = Astro.props;
 const formattedTitle = site?.titleFormat?.replace("{title}", () => title) ?? title;
 const pageDescription = description ?? site?.description;
-const siteUrl = Astro.site ?? (site?.url ? new URL(site.url) : undefined);
+const siteUrl =
+    site?.url && URL.canParse(site.url) ? new URL(site.url) : Astro.site;
 const resolveUrl = (url: string) =>
     URL.canParse(url, siteUrl) ? new URL(url, siteUrl).href : undefined;
 const canonicalUrl = resolveUrl(
