@@ -32,13 +32,19 @@ export default function buildCommit(
                         cwd: config.root,
                         encoding: "utf8",
                     }).trim();
+                    const branch =
+                        ref === "HEAD"
+                            ? process.env.GITHUB_HEAD_REF?.trim() ||
+                              process.env.GITHUB_REF_NAME?.trim() ||
+                              "unknown"
+                            : ref;
                     const { version } = JSON.parse(
                         readFileSync(new URL("package.json", config.root), "utf8"),
                     );
                     if (!version) {
                         throw new Error("cmdesigns/build-commit: package.json must have a version");
                     }
-                    const label = `${repo.project} (${ref === "HEAD" ? "unknown" : ref}) v${version}-${commit.slice(0, 7)}`;
+                    const label = `${repo.project} (${branch}) v${version}-${commit.slice(0, 7)}`;
                     define["import.meta.env.CMDESIGNS_BUILD"] = JSON.stringify(label);
                 }
 
