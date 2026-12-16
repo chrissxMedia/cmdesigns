@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"button">;
+
+const { type = "button", slot: _slot, ...props } = Astro.props;
+---
+
+<button {...props} {type}><slot /></button>
+
+<style>
+    button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35em;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        min-width: calc(1.2em + 0.6rem);
+        min-height: calc(1.2em + 0.6rem);
+        margin: 0;
+        padding: 0 0.35rem;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: #999;
+        font: inherit;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    [hidden]:not([hidden="until-found" i]) {
+        display: none;
+    }
+    button :global(svg) {
+        width: 1em;
+        height: 1em;
+    }
+    button:not(:disabled):hover {
+        background: #333;
+        color: white;
+    }
+    button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        color: white;
+    }
+    button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+</style>
