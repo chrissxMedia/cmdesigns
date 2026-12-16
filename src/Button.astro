@@ -63,7 +63,7 @@ const { variant = "default", ...props } = Astro.props;
         cursor: not-allowed;
     }
     a:hover,
-    button:hover {
+    button:not(:disabled):hover {
         outline: 1px solid var(--accent);
         outline-offset: 1px;
     }
