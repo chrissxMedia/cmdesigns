@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.1, 2026-12-16
+
+- Add an optional `base` prop to `MinimalLayout` and `BaseLayout` to render
+  `<base href>` before layout assets
+  ([#30](https://github.com/chrissxMedia/cmdesigns/pull/30)).
+- Prefer a valid `site.url` over `Astro.site` in `SeoHead` and ignore invalid
+  `site.url` values ([#33](https://github.com/chrissxMedia/cmdesigns/pull/33)).
+- Read `GITHUB_HEAD_REF` and `GITHUB_REF_NAME` on detached HEAD builds in
+  `cmdesigns/build-commit`
+  ([#32](https://github.com/chrissxMedia/cmdesigns/pull/32)).
+- Add a 10-second timeout to the font manifest fetch in `cmdesigns/fonts`
+  ([#34](https://github.com/chrissxMedia/cmdesigns/pull/34)).
+- Prevent `Dialog` from overflowing narrow viewports, wrap its button row, hide
+  empty action containers and apply heading margin resets to all heading levels
+  ([#35](https://github.com/chrissxMedia/cmdesigns/pull/35)).
+- Use `--accent` for focus rings on `Tabs` and linked `Card` elements, and
+  preserve `hidden="until-found"` across components
+  ([#36](https://github.com/chrissxMedia/cmdesigns/pull/36)).
+- Avoid hover outlines on disabled buttons
+  ([#31](https://github.com/chrissxMedia/cmdesigns/pull/31)).
+
 ## 0.2.0, 2026-12-14
 
 - Require Astro `^7.0.8`. Drop support for Astro 5 and 6
