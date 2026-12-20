@@ -35,7 +35,7 @@ const description =
     }
     span > span {
         position: absolute;
-        inset-inline-start: 0.6em;
+        inset-inline-start: 0.6rem;
         pointer-events: none;
     }
     span > span :global(svg) {
@@ -43,17 +43,17 @@ const description =
         height: 1em;
     }
     span + input {
-        padding-inline-start: 2em;
+        padding-inline-start: calc(1em + 1rem);
     }
     input {
         display: block;
         width: 100%;
         min-width: 0;
         box-sizing: border-box;
-        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
-        min-height: calc(2.2em + 2px);
+        /* Line height + vertical padding + borders. */
+        min-height: calc(1.2em + 1rem + 2px);
         margin: 0;
-        padding: 0.5em 0.6em;
+        padding: 0.5rem 0.6rem;
         border: 1px solid #666;
         border-radius: 8px;
         background: transparent;

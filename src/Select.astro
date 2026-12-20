@@ -12,16 +12,13 @@ export type Props = HTMLAttributes<"select">;
     select {
         min-width: 0;
         box-sizing: border-box;
-        /* line-height (1.2em) + vertical padding (1em) + vertical border (2px) */
-        min-height: calc(2.2em + 2px);
-        padding: 0.5em 0.6em;
+        /* Match the minimum height of TextField and Button. */
+        min-height: calc(1.2em + 1rem + 2px);
+        padding: 0.5rem 0.6rem;
         border: 1px solid #666;
         border-radius: 8px;
-        /* TODO: Adapt these colors when light themes are supported. */
         background: transparent;
-        color: white;
         font: inherit;
-        line-height: 1.2;
         cursor: pointer;
     }
     select:focus-visible {
@@ -29,6 +26,7 @@ export type Props = HTMLAttributes<"select">;
         outline-offset: 2px;
     }
     select:disabled {
+        color: inherit;
         opacity: 0.55;
         cursor: not-allowed;
     }
