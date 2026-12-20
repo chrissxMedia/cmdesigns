@@ -22,8 +22,8 @@ which is also licensed under the MIT license.
 | `Tabs`          | Segmented radio selector                                     |
 | `Card`          | Slotted card with configurable background and element        |
 | `HCard`         | Microformats profile with an optional Fediverse handle       |
-| `TextField`     | Labelled input with an optional hint and icon slot           |
-| `Field`         | Label and optional hint wrapper for form controls            |
+| `TextField`     | Styled text input with optional label, hint, and icon slot   |
+| `Field`         | Optional label and hint wrapper for form controls            |
 | `Select`        | Styled native select                                         |
 | `ChoiceGroup`   | Radio buttons and checkboxes with pixel marks                |
 | `Toggle`        | Animated square switch                                       |
