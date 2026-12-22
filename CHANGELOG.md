@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2, 2026-12-22
+
+- Make `label`, `for`, `id`, and `name` optional on `Field` and `TextField`,
+  omitting empty `<label>` elements and their vertical margins
+  ([#39](https://github.com/chrissxMedia/cmdesigns/pull/39)).
+- Use `rem` padding in `Button`, `Select`, and `TextField` to keep form controls
+  aligned across font sizes, and let `Select` inherit its text color
+  ([#40](https://github.com/chrissxMedia/cmdesigns/pull/40)).
+
 ## 0.2.1, 2026-12-16
 
 - Add an optional `base` prop to `MinimalLayout` and `BaseLayout` to render
