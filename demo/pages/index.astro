@@ -1,0 +1,682 @@
+---
+import {
+    Accordion,
+    BaseLayout,
+    Button,
+    Card,
+    ChoiceGroup,
+    Dialog,
+    Field,
+    Footer,
+    Header,
+    Range,
+    Select,
+    Tabs,
+    TextField,
+    Toggle,
+    cmLogoPng,
+    cmLogoSvg,
+} from "cmdesigns";
+
+const palette = [
+    { name: "--cmpurple", value: "128, 32, 240", hex: "#8020f0", fg: "", accent: true },
+    { name: "--fgorange", value: "192, 144, 64", hex: "#c09040", fg: "black", accent: true },
+    { name: "--transblue", value: "96, 208, 255", hex: "#60d0ff", fg: "black", accent: true },
+    { name: "--transpink", value: "255, 176, 192", hex: "#ffb0c0", fg: "black", accent: true },
+    { name: "--cmred", value: "192, 32, 32", accent: false },
+    { name: "--cmblack", value: "32, 32, 32", accent: false },
+];
+
+const fontSpecimens = [
+    { name: "--unifont", sample: "Default UI and body copy: 0123456789" },
+    { name: "--minecraft", sample: "Display headings and chrissx Media wordmarks" },
+    { name: "--sans-serif", sample: "Inter and Ubuntu sans-serif stack for prose" },
+    { name: "--impact", sample: "BOLD CONDENSED HEADLINES" },
+    { name: "--woodcut", sample: "Woodcut decorative display lettering" },
+];
+---
+
+<BaseLayout
+    lang="en"
+    title="cmdesigns"
+    description="Component demo for chrissx Media's Astro design library."
+    favicon={cmLogoPng}
+    themecolor="#8020f0"
+    site={{
+        name: "cmdesigns",
+        url: "https://chrissxmedia.github.io/cmdesigns/",
+        description: "Component demo for chrissx Media's Astro design library.",
+    }}
+>
+    <div class="shell">
+        <Header layout="inline" class="site-header">
+            <h1 class="brand-title" id="top">
+                <a class="brand" href="#top">
+                    <img src={cmLogoSvg.src} width="32" height="32" alt="" />
+                    <span>cmdesigns</span>
+                </a>
+            </h1>
+            <Fragment slot="navigation">
+                <a class="nav-link" href="#colors-fonts">Colors &amp; Fonts</a>
+                <a class="nav-link" href="#actions">Actions</a>
+                <a class="nav-link" href="#forms">Forms</a>
+                <a class="nav-link" href="#containers">Containers</a>
+                <Button href="https://github.com/chrissxMedia/cmdesigns">GitHub</Button>
+            </Fragment>
+        </Header>
+
+        <main>
+            <section id="colors-fonts" class="demo-section">
+                <h2>Colors &amp; Fonts</h2>
+
+                <Card as="article" class="demo-card">
+                    <div class="accent-header">
+                        <h3>Colors</h3>
+                        <code id="accent-readout">--accent: rgb(var(--cmpurple))</code>
+                    </div>
+                    <div class="palette-row">
+                        {
+                            palette.map((item, index) =>
+                                item.accent ? (
+                                    <button
+                                        type="button"
+                                        class="palette-item palette-btn"
+                                        data-accent-preset={`rgb(var(${item.name}))`}
+                                        data-accent-fg={item.fg}
+                                        data-accent-hex={item.hex}
+                                        aria-pressed={index === 0 ? "true" : "false"}
+                                    >
+                                        <span
+                                            class="palette-chip"
+                                            style={{ background: `rgb(var(${item.name}))` }}
+                                        />
+                                        <code>{item.name}</code>
+                                        <span class="muted">{item.value}</span>
+                                    </button>
+                                ) : (
+                                    <div class="palette-item">
+                                        <span
+                                            class="palette-chip"
+                                            style={{ background: `rgb(var(${item.name}))` }}
+                                        />
+                                        <code>{item.name}</code>
+                                        <span class="muted">{item.value}</span>
+                                    </div>
+                                ),
+                            )
+                        }
+                        <label class="palette-item palette-btn color-tile">
+                            <input
+                                id="custom-accent"
+                                class="palette-chip"
+                                type="color"
+                                value="#8020f0"
+                                aria-label="Custom accent color"
+                            />
+                            <code>custom</code>
+                            <span class="muted" id="custom-hex">#8020f0</span>
+                        </label>
+                    </div>
+                </Card>
+
+                <Card as="article" class="demo-card">
+                    <h3>Fonts</h3>
+                    <div class="specimen-list">
+                        {
+                            fontSpecimens.map((font) => (
+                                <div class="specimen">
+                                    <code>{font.name}</code>
+                                    <p style={{ fontFamily: `var(${font.name})` }}>{font.sample}</p>
+                                </div>
+                            ))
+                        }
+                    </div>
+                </Card>
+            </section>
+
+            <section id="actions" class="demo-section">
+                <h2>Actions</h2>
+
+                <div class="demo-row">
+                    <Card as="article" class="demo-card">
+                        <h3>Button &amp; Dialog</h3>
+                        <div class="control-row">
+                            <Button id="open-dialog" type="button">Open Dialog</Button>
+                            <Button type="button" variant="primary">Primary</Button>
+                            <Button type="button" variant="danger">Danger</Button>
+                            <Button type="button" disabled>Disabled</Button>
+                        </div>
+                    </Card>
+
+                    <Card as="article" class="demo-card">
+                        <h3>Tabs</h3>
+                        <Tabs
+                            id="demo-tabs"
+                            label="Demo view"
+                            options={[
+                                ["overview", "Overview"],
+                                ["styles", "Styles"],
+                                ["states", "States"],
+                            ]}
+                            value="overview"
+                        />
+                    </Card>
+                </div>
+            </section>
+
+            <section id="forms" class="demo-section">
+                <h2>Forms</h2>
+
+                <div class="demo-row">
+                    <Card as="article" class="demo-card">
+                        <h3>TextField</h3>
+                        <div class="stack">
+                            <TextField
+                                id="demo-handle"
+                                label="Display name"
+                                hint="Shown on profiles and commits."
+                                placeholder="pixelcmtd"
+                            />
+                            <TextField
+                                id="demo-search"
+                                label="With icon"
+                                type="search"
+                                placeholder="Search..."
+                            >
+                                <svg
+                                    slot="icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                                </svg>
+                            </TextField>
+                            <TextField
+                                id="demo-disabled-input"
+                                label="Disabled"
+                                value="Read-only"
+                                disabled
+                            />
+                        </div>
+                    </Card>
+
+                    <Card as="article" class="demo-card">
+                        <h3>Field and Select</h3>
+                        <div class="stack">
+                            <Field
+                                for="demo-select"
+                                label="Environment"
+                                hint="Wrapped with Field."
+                            >
+                                <Select id="demo-select" name="environment">
+                                    <option value="prod">Production</option>
+                                    <option value="staging">Staging</option>
+                                    <option value="local">Local</option>
+                                </Select>
+                            </Field>
+
+                            <Field for="demo-select-disabled" label="Disabled">
+                                <Select id="demo-select-disabled" disabled>
+                                    <option>Locked option</option>
+                                </Select>
+                            </Field>
+
+                            <div class="align-demo">
+                                <span class="sub-label">Inline alignment</span>
+                                <div class="inline-form">
+                                    <TextField
+                                        id="inline-query"
+                                        aria-label="Filter query"
+                                        placeholder="Filter..."
+                                    />
+                                    <Select aria-label="Category filter">
+                                        <option>All</option>
+                                        <option>Forms</option>
+                                        <option>Layout</option>
+                                    </Select>
+                                    <Button type="button" variant="primary">Apply</Button>
+                                </div>
+                            </div>
+                        </div>
+                    </Card>
+                </div>
+
+                <div class="demo-row">
+                    <Card as="article" class="demo-card">
+                        <h3>ChoiceGroup</h3>
+                        <div class="choice-columns">
+                            <ChoiceGroup
+                                label="Radio"
+                                name="demo-radio"
+                                type="radio"
+                                options={[
+                                    { label: "Static", value: "static", checked: true },
+                                    { label: "Server", value: "ssr" },
+                                    { label: "Disabled", value: "none", disabled: true },
+                                ]}
+                            />
+                            <ChoiceGroup
+                                label="Checkbox"
+                                name="demo-checks"
+                                type="checkbox"
+                                options={[
+                                    { label: "Fonts", value: "fonts", checked: true },
+                                    { label: "Build commit", value: "commit", checked: true },
+                                    { label: "Custom accent", value: "accent" },
+                                    { label: "Disabled", value: "locked", disabled: true },
+                                ]}
+                            />
+                        </div>
+                    </Card>
+
+                    <Card as="article" class="demo-card">
+                        <h3>Toggle</h3>
+                        <div class="stack toggle-stack">
+                            <Toggle name="toggle-off" label="Off" />
+                            <Toggle name="toggle-on" label="On" checked />
+                            <Toggle name="toggle-disabled-off" label="Disabled off" disabled />
+                            <Toggle name="toggle-disabled-on" label="Disabled on" checked disabled />
+                        </div>
+                    </Card>
+                </div>
+
+                <Card as="article" class="demo-card">
+                    <h3>Range</h3>
+                    <div class="demo-row">
+                        <div class="range-col">
+                            <Range
+                                id="range-default"
+                                name="volume"
+                                label="Default"
+                                min={0}
+                                max={100}
+                                value={65}
+                            />
+                        </div>
+                        <div class="range-col">
+                            <Range
+                                id="range-diamond"
+                                name="quality"
+                                label="Diamond with marks"
+                                min={0}
+                                max={100}
+                                step={5}
+                                value={50}
+                                barHeight={8}
+                                diamond
+                                labels={[0, 25, 50, 75, 100]}
+                            />
+                        </div>
+                        <div class="range-col">
+                            <Range
+                                id="range-disabled"
+                                name="locked"
+                                label="Disabled"
+                                min={0}
+                                max={100}
+                                value={40}
+                                disabled
+                            />
+                        </div>
+                    </div>
+                </Card>
+            </section>
+
+            <section id="containers" class="demo-section">
+                <h2>Containers</h2>
+
+                <div class="demo-row">
+                    <Card as="article" class="gallery-item">
+                        <h3>Static Card</h3>
+                        <p class="muted">Default surface.</p>
+                    </Card>
+
+                    <Card href="#containers" class="gallery-item">
+                        <h3>Link Card</h3>
+                        <p class="muted">Hover fill.</p>
+                    </Card>
+
+                    <Card as="article" background="#191026" class="gallery-item">
+                        <h3>Custom Background</h3>
+                        <p class="muted"><code>background</code> prop.</p>
+                    </Card>
+
+                    <Card
+                        href="#containers"
+                        highlightBackground="linear-gradient(135deg, rgb(var(--cmred)), rgb(var(--cmpurple)))"
+                        class="gallery-item"
+                    >
+                        <h3>Framed Highlight</h3>
+                        <p class="muted">Hover gradient border.</p>
+                    </Card>
+
+                    <Card
+                        href="#containers"
+                        frame={false}
+                        highlightBackground="linear-gradient(135deg, rgba(var(--cmpurple), 0.45), rgba(var(--transblue), 0.35))"
+                        class="gallery-item"
+                    >
+                        <h3>Unframed Highlight</h3>
+                        <p class="muted">Full-bleed hover wash.</p>
+                    </Card>
+                </div>
+
+                <Card as="article" class="demo-card">
+                    <h3>Accordion</h3>
+                    <div class="accordion-list">
+                        <Accordion title="Open by default" open>
+                            <p>Native disclosure using <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>.</p>
+                        </Accordion>
+                        <Accordion title="Collapsed item">
+                            <p>Slotted content expands below the header.</p>
+                        </Accordion>
+                    </div>
+                </Card>
+            </section>
+        </main>
+
+        <Footer start={2025} />
+    </div>
+
+    <Dialog id="demo-dialog">
+        <h3>Example Dialog</h3>
+        <p>Native modal dialog with a <code>buttons</code> slot.</p>
+        <Fragment slot="buttons">
+            <Button type="button" data-close-dialog>Cancel</Button>
+            <Button type="button" variant="danger" data-close-dialog>Delete</Button>
+            <Button type="button" variant="primary" data-close-dialog>Confirm</Button>
+        </Fragment>
+    </Dialog>
+</BaseLayout>
+
+<script>
+    const root = document.documentElement;
+    const readout = document.getElementById("accent-readout");
+    const customPicker = document.getElementById("custom-accent") as HTMLInputElement | null;
+    const customHex = document.getElementById("custom-hex");
+    const presetButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-accent-preset]"),
+    );
+
+    function setAccent(color: string, fg: string, label: string, hex?: string) {
+        root.style.setProperty("--accent", color);
+        if (fg) {
+            root.style.setProperty("--accent-foreground", fg);
+        } else {
+            root.style.removeProperty("--accent-foreground");
+        }
+        if (readout) {
+            readout.textContent = fg
+                ? `--accent: ${label}; --accent-foreground: ${fg}`
+                : `--accent: ${label}`;
+        }
+        if (hex && customPicker) {
+            customPicker.value = hex;
+        }
+        if (hex && customHex) {
+            customHex.textContent = hex;
+        }
+    }
+
+    function pickForeground(hex: string) {
+        const value = hex.replace("#", "");
+        const r = Number.parseInt(value.slice(0, 2), 16) / 255;
+        const g = Number.parseInt(value.slice(2, 4), 16) / 255;
+        const b = Number.parseInt(value.slice(4, 6), 16) / 255;
+        const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return luminance > 0.55 ? "black" : "";
+    }
+
+    for (const button of presetButtons) {
+        button.addEventListener("click", () => {
+            const color = button.dataset.accentPreset ?? "rgb(var(--cmpurple))";
+            const fg = button.dataset.accentFg ?? "";
+            const hex = button.dataset.accentHex;
+            for (const other of presetButtons) {
+                other.setAttribute("aria-pressed", String(other === button));
+            }
+            setAccent(color, fg, color, hex);
+        });
+    }
+
+    customPicker?.addEventListener("input", () => {
+        for (const button of presetButtons) {
+            button.setAttribute("aria-pressed", "false");
+        }
+        const hex = customPicker.value;
+        setAccent(hex, pickForeground(hex), hex, hex);
+    });
+
+    const dialog = document.getElementById("demo-dialog") as HTMLDialogElement | null;
+    document.getElementById("open-dialog")?.addEventListener("click", () => {
+        dialog?.showModal();
+    });
+    for (const closeButton of document.querySelectorAll<HTMLButtonElement>("[data-close-dialog]")) {
+        closeButton.addEventListener("click", () => {
+            dialog?.close();
+        });
+    }
+</script>
+
+<style>
+    .shell {
+        max-width: 66rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 2rem;
+    }
+    .site-header {
+        border-bottom: 1px solid #262626;
+        margin-bottom: 1.5rem;
+    }
+    .brand-title {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 400;
+    }
+    .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: white;
+        text-decoration: none;
+        font-family: var(--minecraft);
+    }
+    .brand:focus-visible,
+    .nav-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+    .nav-link {
+        color: #d0d0d0;
+        text-decoration: none;
+    }
+    .nav-link:hover {
+        color: white;
+        text-decoration: underline;
+    }
+    main {
+        display: flex;
+        flex-direction: column;
+        gap: 2.75rem;
+    }
+    code {
+        font-family: var(--unifont);
+        font-size: 0.92em;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        background: #1c1c1c;
+        color: #e6e6e6;
+    }
+    .accent-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.75rem;
+    }
+    .accent-header h3 {
+        margin: 0;
+    }
+    .demo-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        scroll-margin-top: 1.5rem;
+    }
+    .demo-section > h2 {
+        margin: 0;
+        font-family: var(--minecraft);
+        font-weight: 400;
+        font-size: 1.5rem;
+    }
+    .muted {
+        margin: 0;
+        color: #a8a8a8;
+        line-height: 1.5;
+    }
+    .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .demo-row > .demo-card {
+        flex: 1 1 18rem;
+    }
+    .demo-card h3,
+    .gallery-item h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+    }
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+    .control-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .sub-label {
+        display: block;
+        font-size: 0.85rem;
+        color: #9a9a9a;
+        margin-bottom: 0.4rem;
+    }
+    .align-demo {
+        padding-top: 0.4rem;
+        border-top: 1px solid #262626;
+    }
+    .inline-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .inline-form > :global([data-cm-field]) {
+        flex: 1 1 9rem;
+    }
+    .choice-columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    .choice-columns > :global(fieldset) {
+        flex: 1 1 12rem;
+    }
+    .toggle-stack {
+        gap: 1rem;
+    }
+    .range-col {
+        flex: 1 1 15rem;
+        min-width: 0;
+    }
+    .gallery-item {
+        flex: 1 1 11.5rem;
+    }
+    .accordion-list {
+        border-top: 1px solid #333;
+    }
+    .palette-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    .palette-item {
+        flex: 1 1 8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding: 0.5rem;
+        border: 1px solid #262626;
+        border-radius: 8px;
+        background: #141414;
+        color: inherit;
+        text-align: left;
+        font-size: 0.85rem;
+    }
+    .palette-btn {
+        cursor: pointer;
+    }
+    .palette-btn:hover,
+    .palette-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+    }
+    .palette-btn[aria-pressed="true"] {
+        background: #1f1f1f;
+    }
+    .palette-btn:focus-visible,
+    .color-tile:has(input:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+    .palette-chip {
+        display: block;
+        width: 100%;
+        height: 2.5rem;
+        padding: 0;
+        border-radius: 5px;
+        border: 1px solid #333;
+        background: transparent;
+        box-sizing: border-box;
+    }
+    .color-tile input {
+        cursor: pointer;
+    }
+    .color-tile input::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+    .color-tile input::-webkit-color-swatch,
+    .color-tile input::-moz-color-swatch {
+        border: 0;
+        border-radius: 4px;
+    }
+    .specimen-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .specimen {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid #222;
+    }
+    .specimen:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+    .specimen p {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+</style>

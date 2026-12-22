@@ -12,6 +12,11 @@
     "./build-commit": "./src/buildCommit.ts",
     "./fonts": "./src/fonts.ts"
   },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
   "files": [
     "src",
     "index.ts",
