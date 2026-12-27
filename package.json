@@ -9,6 +9,8 @@
   },
   "exports": {
     ".": "./index.ts",
+    "./*.astro": "./src/*.astro",
+    "./assets/*": "./src/assets/*",
     "./build-commit": "./src/buildCommit.ts",
     "./fonts": "./src/fonts.ts"
   },
