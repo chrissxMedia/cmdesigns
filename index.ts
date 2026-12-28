@@ -12,6 +12,7 @@ import Card from "./src/Card.astro";
 import HCard from "./src/HCard.astro";
 import Accordion from "./src/Accordion.astro";
 import TextField from "./src/TextField.astro";
+import TextFieldAction from "./src/TextFieldAction.astro";
 import Field from "./src/Field.astro";
 import Select from "./src/Select.astro";
 import ChoiceGroup from "./src/ChoiceGroup.astro";
@@ -37,6 +38,7 @@ export {
     HCard,
     Accordion,
     TextField,
+    TextFieldAction,
     Field,
     Select,
     ChoiceGroup,
