@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.3, 2026-12-28
+
+- Add a trailing `action` slot to `TextField` and a `TextFieldAction` button for
+  it ([#37](https://github.com/chrissxMedia/cmdesigns/pull/37)).
+- Allow direct imports of components and assets via `cmdesigns/*.astro` and
+  `cmdesigns/assets/*`
+  ([#43](https://github.com/chrissxMedia/cmdesigns/pull/43)).
+- Use a consistent gray palette across components and the demo
+  ([#44](https://github.com/chrissxMedia/cmdesigns/pull/44)).
+- Add a component demo on GitHub Pages
+  ([#42](https://github.com/chrissxMedia/cmdesigns/pull/42)).
+
 ## 0.2.2, 2026-12-22
 
 - Make `label`, `for`, `id`, and `name` optional on `Field` and `TextField`,
